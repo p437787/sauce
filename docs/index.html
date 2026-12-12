@@ -42,7 +42,12 @@
       'inicio/capillavid.webm'
     ];
     const videoElement = document.getElementById('right-video');
+    videoElement.muted = true;
     videoElement.src = videos[Math.floor(Math.random() * videos.length)];
+
+    videoElement.play().catch(() => {
+    document.addEventListener('pointerdown', () => videoElement.play(), { once: true });
+  });
   </script>
 
   <script src="js/layout.js"></script>
